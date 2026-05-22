@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UX designer in progress, web designer in practice. Portfolio of Anita Perez — San Antonio, TX.">
+  <meta name="author" content="Anita Perez">
+
+  <title>Anita Perez · UX Designer in Progress</title>
+
+  <!-- Google Fonts: Fraunces (display serif) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet (populated in Task 4) -->
+  <link rel="stylesheet" href="master.css">
+</head>
+
+<body>
+
+  <!-- Skip link for keyboard and screen-reader users -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+
+  <!-- ============================================================
+       1 · HERO
+       ============================================================ -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Anita Perez</h1>
+      <p class="tagline">UX designer in progress · web designer in practice</p>
+      <p class="location">San Antonio, TX</p>
+
+      <div class="hero-actions">
+        <a href="https://www.stellarwebboutique.com" class="btn btn-primary" rel="noopener" target="_blank">View work</a>
+        <a href="mailto:hello@stellarwebboutique.com" class="btn btn-secondary">Get in touch</a>
+      </div>
+    </div>
+
+    <!-- Decorative cosmic orbs (rendered with CSS in Task 4, no image asset needed) -->
+    <div class="cosmic-orb cosmic-orb--large" aria-hidden="true"></div>
+    <div class="cosmic-orb cosmic-orb--small" aria-hidden="true"></div>
+  </header>
+
+
+  <main id="main">
+
+    <!-- ============================================================
+         2 · ABOUT
+         ============================================================ -->
+    <section id="about" class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">A little about me</h2>
+      <p>I design web tools and learning experiences for people often underserved by digital products: non-technical small business owners, pre-reading children, and users with accessibility needs. I'm pursuing a Bachelor of Science in UX Design at WGU while running Stellar Web Boutique, a small web design studio in San Antonio.</p>
+      <p>My work is shaped by an interest in calm, attention-aware design — products that respect the time, attention, and abilities of the people using them. I'm especially passionate about serving communities that are too often an afterthought online, including the elderly and people living with disabilities.</p>
+      <!-- Personal-disclosure sentence (Option A, chosen by Anita). -->
+      <p class="about-personal">As someone who lives with low vision and chronic illness, I bring firsthand understanding to the accessibility decisions I make. My formation at the Oblate School of Theology grounded a "human first" approach in my work — meeting people across every background, ability, and walk of life with dignity.</p>
+    </section>
+
+
+    <!-- ============================================================
+         3 · SELECTED WORK
+         Six project cards. Replace placeholder images and links
+         with real ones before publishing.
+         ============================================================ -->
+    <section id="work" class="work" aria-labelledby="work-heading">
+      <h2 id="work-heading">Selected work</h2>
+
+      <div class="work-grid">
+
+        <!-- Project 1 -->
+        <article class="project-card">
+          <!-- Placeholder panel with icon. Swap for <img src="images/projects/..."> when screenshots are ready. -->
+          <div class="project-image" role="img" aria-label="Junior Website Tester — interface for K–2 students">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M9 14l2 2 4-4"/></svg>
+          </div>
+          <h3 class="project-title">Junior Website Tester</h3>
+          <p class="project-summary">A browser-based testing tool for K–2 students learning early web literacy.</p>
+          <p class="project-meta"><span class="project-role">Role:</span> UX research, UI design, frontend</p>
+          <ul class="project-tags">
+            <li>Accessibility</li>
+            <li>Early learners</li>
+            <li>HTML / CSS / JS</li>
+          </ul>
+          <a href="https://codepen.io/anitaperezstellarweb" class="project-link" rel="noopener" target="_blank">View project <span aria-hidden="true">→</span></a>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-image" role="img" aria-label="Brainy Worm — drag-and-drop literacy game">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h7v15"/><path d="M13 4h5a2 2 0 0 1 2 2v13"/><path d="M4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M8 8h2"/><path d="M8 12h2"/></svg>
+          </div>
+          <h3 class="project-title">Brainy Worm</h3>
+          <p class="project-summary">Drag-and-drop early-literacy game designed around pre-reader motor skills.</p>
+          <p class="project-meta"><span class="project-role">Role:</span> UX, UI, frontend, motion</p>
+          <ul class="project-tags">
+            <li>Educational design</li>
+            <li>Touch interaction</li>
+            <li>HTML / CSS / JS</li>
+          </ul>
+          <a href="https://codepen.io/anitaperezstellarweb" class="project-link" rel="noopener" target="_blank">View project <span aria-hidden="true">→</span></a>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="project-image" role="img" aria-label="Solfège Piano Game — ear training with MIDI support">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="18" r="3"/><path d="M11 18V5l9-2v13"/><circle cx="17" cy="16" r="3"/></svg>
+          </div>
+          <h3 class="project-title">Solfège Piano Game</h3>
+          <p class="project-summary">Ear-training game supporting both mouse and MIDI keyboard input.</p>
+          <p class="project-meta"><span class="project-role">Role:</span> UX, audio interaction design, frontend</p>
+          <ul class="project-tags">
+            <li>Multi-modal input</li>
+            <li>Web MIDI API</li>
+            <li>HTML / CSS / JS</li>
+          </ul>
+          <a href="https://codepen.io/anitaperezstellarweb" class="project-link" rel="noopener" target="_blank">View project <span aria-hidden="true">→</span></a>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card">
+          <div class="project-image" role="img" aria-label="Hot Spots — local networking strategy tool">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </div>
+          <h3 class="project-title">Hot Spots</h3>
+          <p class="project-summary">A networking-strategy tool for small-business owners finding local clients.</p>
+          <p class="project-meta"><span class="project-role">Role:</span> UX research, UI design, frontend</p>
+          <ul class="project-tags">
+            <li>Job-to-be-done</li>
+            <li>Map UX</li>
+            <li>HTML / CSS / JS</li>
+          </ul>
+          <a href="https://codepen.io/anitaperezstellarweb" class="project-link" rel="noopener" target="_blank">View project <span aria-hidden="true">→</span></a>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card">
+          <div class="project-image" role="img" aria-label="Niche industry landing pages for trades and service businesses">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h6"/><path d="M7 16h10"/></svg>
+          </div>
+          <h3 class="project-title">Niche Industry Landing Pages</h3>
+          <p class="project-summary">Conversion-focused mock landings for trades and service businesses.</p>
+          <p class="project-meta"><span class="project-role">Role:</span> UX research, copy, UI design, frontend</p>
+          <ul class="project-tags">
+            <li>Conversion design</li>
+            <li>Audience research</li>
+            <li>HTML / CSS / JS</li>
+          </ul>
+          <a href="https://codepen.io/anitaperezstellarweb" class="project-link" rel="noopener" target="_blank">View project <span aria-hidden="true">→</span></a>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card">
+          <div class="project-image" role="img" aria-label="Hygge Pilates Studio — full website concept">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-6 3-10 8-11-1 6-4 9-8 11z"/><path d="M12 21c0-6-3-10-8-11 1 6 4 9 8 11z"/><path d="M12 21v-7"/></svg>
+          </div>
+          <h3 class="project-title">Hygge Pilates Studio</h3>
+          <p class="project-summary">Full website concept for a small wellness studio. Stellar Web Boutique client work.</p>
+          <p class="project-meta"><span class="project-role">Role:</span> UX, UI, frontend, content strategy</p>
+          <ul class="project-tags">
+            <li>Small business</li>
+            <li>Wellness brand</li>
+            <li>HTML / CSS / JS</li>
+          </ul>
+          <a href="https://codepen.io/anitaperezstellarweb" class="project-link" rel="noopener" target="_blank">View project <span aria-hidden="true">→</span></a>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         4 · SKILLS & TOOLS
+         ============================================================ -->
+    <section id="skills" class="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills &amp; tools</h2>
+
+      <div class="skills-columns">
+
+        <div class="skill-group">
+          <h3>Research</h3>
+          <ul>
+            <li>User interviews</li>
+            <li>Persona development</li>
+            <li>AEO, SEO, GEO competitive analysis</li>
+            <li>Usability testing</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Design</h3>
+          <ul>
+            <li>Wireframing &amp; prototyping</li>
+            <li>Information architecture</li>
+            <li>Accessibility (WCAG)</li>
+            <li>Figma</li>
+            <li>Adobe Express</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Build</h3>
+          <ul>
+            <li>HTML, CSS, JavaScript</li>
+            <li>WordPress &amp; Elementor</li>
+            <li>Responsive design</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         5 · PLAYGROUND
+         Two interactive widgets. Markup-only here; behavior wired
+         in main.js (Task 5).
+         ============================================================ -->
+    <section id="playground" class="playground" aria-labelledby="playground-heading">
+      <h2 id="playground-heading">Playground</h2>
+      <p class="section-lead">Two small tools I built while thinking about UX. Try them out.</p>
+
+      <div class="playground-grid">
+
+        <!-- Widget 1: Palette Lab -->
+        <article class="widget palette-lab" aria-labelledby="palette-lab-heading">
+          <h3 id="palette-lab-heading">Palette Lab</h3>
+          <p class="widget-description">Generate accessible color palettes with built-in WCAG contrast checking.</p>
+
+          <!-- Swatches container — populated by main.js -->
+          <div class="palette-swatches" id="palette-swatches"></div>
+
+          <!-- Contrast readout — populated and updated by main.js -->
+          <div class="palette-contrast" id="palette-contrast" aria-live="polite"></div>
+
+          <div class="widget-controls">
+            <button type="button" id="palette-generate" class="btn btn-primary">Generate palette</button>
+            <button type="button" id="palette-copy" class="btn btn-secondary">Copy hex values</button>
+          </div>
+        </article>
+
+        <!-- Widget 2: Focus Timer -->
+        <article class="widget focus-timer" aria-labelledby="focus-timer-heading">
+          <h3 id="focus-timer-heading">Focus Timer</h3>
+          <p class="widget-description">A calm-tech timer for focused work sessions. No sound, no anxiety.</p>
+
+          <!-- Time display — updated by main.js -->
+          <div class="timer-display">
+            <time id="timer-time" datetime="PT25M" aria-live="polite">25:00</time>
+          </div>
+
+          <!-- Duration picker -->
+          <fieldset class="timer-duration">
+            <legend class="visually-hidden">Choose a duration</legend>
+            <label>
+              <input type="radio" name="duration" value="25" checked>
+              <span>25 min</span>
+            </label>
+            <label>
+              <input type="radio" name="duration" value="15">
+              <span>15 min</span>
+            </label>
+            <label>
+              <input type="radio" name="duration" value="5">
+              <span>5 min</span>
+            </label>
+          </fieldset>
+
+          <div class="widget-controls">
+            <button type="button" id="timer-start" class="btn btn-primary">Start</button>
+            <button type="button" id="timer-reset" class="btn btn-secondary">Reset</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         6 · EDUCATION & CREDENTIALS
+         ============================================================ -->
+    <section id="education" class="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education &amp; credentials</h2>
+
+      <ul class="credentials-list">
+        <li class="credential">
+          <h3>Western Governors University</h3>
+          <p>Bachelor of Science, UX Design — in progress</p>
+        </li>
+        <li class="credential">
+          <h3>Music Teachers National Association</h3>
+          <p>Nationally Certified Teacher of Music — candidate</p>
+        </li>
+        <li class="credential">
+          <h3>Oblate School of Theology</h3>
+          <p>Certificate of Pastoral Formation, Pastoral Formation Institute</p>
+        </li>
+      </ul>
+
+      <h3 class="subsection-heading">Service &amp; ministry</h3>
+      <p>I volunteer across several parish ministries — teaching music and religious education to children, serving on ministry boards, and supporting fundraising events and activity committees.</p>
+    </section>
+
+
+    <!-- ============================================================
+         7 · CONTACT
+         ============================================================ -->
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Let's talk</h2>
+      <p class="section-lead">I work remotely and am open to freelance projects, remote contract work, and partnerships with ministries and charitable nonprofit organizations.</p>
+
+      <address class="contact-list">
+        <a href="mailto:hello@stellarwebboutique.com" class="contact-link">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">hello@stellarwebboutique.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/anita-perez-1b46b6409" class="contact-link" rel="noopener" target="_blank">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">linkedin.com/in/anita-perez</span>
+        </a>
+        <a href="https://github.com/anitaperezstellarweb" class="contact-link" rel="noopener" target="_blank">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">github.com/anitaperezstellarweb</span>
+        </a>
+        <a href="https://codepen.io/anitaperezstellarweb" class="contact-link" rel="noopener" target="_blank">
+          <span class="contact-label">CodePen</span>
+          <span class="contact-value">codepen.io/anitaperezstellarweb</span>
+        </a>
+      </address>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <p>© 2026 Anita Perez · Built with HTML, CSS &amp; JavaScript</p>
+    <p><a href="https://github.com/anitaperez/portfolio" rel="noopener" target="_blank">View source on GitHub</a></p>
+  </footer>
+
+
+  <!-- JavaScript (populated in Task 5) -->
+  <script src="main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,708 @@
+/* =================================================================
+   master.css — Portfolio of Anita Perez
+   -----------------------------------------------------------------
+   Organization:
+     1. Design tokens (custom properties)
+     2. Reset & base
+     3. Accessibility utilities
+     4. Buttons (shared component)
+     5. Layout primitives (sections, headings)
+     6. Hero
+     7. About
+     8. Work grid
+     9. Skills
+    10. Playground (Palette Lab + Focus Timer)
+    11. Education & service
+    12. Contact
+    13. Footer
+    14. Responsive breakpoints
+    15. Reduced-motion preferences
+   ================================================================= */
+
+
+/* =================================================================
+   1. DESIGN TOKENS
+   All colors, type, and spacing live here so the whole site can be
+   re-themed from one place without hunting through rules.
+   ================================================================= */
+:root {
+  /* Color — cosmic/hot-pink on warm cream. All text/background pairs
+     below clear WCAG AA contrast (navy on cream ≈ 13:1). */
+  --color-bg:            #faf6f0;  /* warm cream page background      */
+  --color-surface:       #ffffff;  /* cards, widgets                 */
+  --color-text:          #1a1b3a;  /* deep cosmic navy — body text   */
+  --color-text-muted:    #4a4c6b;  /* captions, metadata (AA on bg)  */
+  --color-accent:        #d6336c;  /* hot pink — links, primary CTA  */
+  --color-accent-dark:   #a61e4d;  /* hover/active pink (AA on cream)*/
+  --color-cosmic:        #6b5ba8;  /* purple — orbs, secondary touch */
+  --color-border:        #e7e0d4;  /* cream-toned dividers           */
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:    "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Spacing scale (rem keeps everything zoom-friendly) */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+
+  /* Shape */
+  --radius:   12px;
+  --radius-sm: 8px;
+
+  /* Layout */
+  --max-width: 1080px;
+
+  /* Motion */
+  --transition: 180ms ease;
+}
+
+
+/* =================================================================
+   2. RESET & BASE
+   ================================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  /* Smooth in-page scrolling for the hero CTAs / contact jump */
+  scroll-behavior: smooth;
+  /* Anchor jumps land below where a fixed bar would sit */
+  scroll-padding-top: var(--space-md);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;     /* ~17px, scales with user zoom */
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-accent-dark);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+
+/* =================================================================
+   3. ACCESSIBILITY UTILITIES
+   ================================================================= */
+
+/* Visually hidden but available to screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link — hidden until focused, then visible at top-left */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-sm);
+  background: var(--color-text);
+  color: #fff;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  z-index: 100;
+  transition: top var(--transition);
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+  color: #fff;
+}
+
+/* Consistent, highly visible focus ring for keyboard users.
+   :focus-visible avoids showing the ring on mouse clicks. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-cosmic);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+
+/* =================================================================
+   4. BUTTONS (shared component)
+   Touch targets are >= 44px tall for motor accessibility.
+   ================================================================= */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.85rem 1.5rem;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition),
+              border-color var(--transition),
+              color var(--transition),
+              transform var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-dark);
+  color: #fff;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+
+/* =================================================================
+   5. LAYOUT PRIMITIVES
+   Sections share a centered, padded container. Width is capped in
+   rem/ch via max-width — no hard-coded element widths.
+   ================================================================= */
+main > section {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+section > h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: var(--space-md);
+}
+
+/* Decorative pink underline accent on section headings */
+section > h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+
+.section-lead {
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  margin-bottom: var(--space-md);
+  max-width: 60ch;
+}
+
+
+/* =================================================================
+   6. HERO
+   The one place cosmic personality runs free: gradient orbs behind
+   the name, the rest of the page stays calm.
+   ================================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+  text-align: center;
+  background: linear-gradient(160deg, #fdf3ee 0%, var(--color-bg) 70%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;          /* keep text above the orbs */
+  max-width: 40ch;
+  margin-inline: auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  color: var(--color-cosmic);
+  margin-top: var(--space-xs);
+  font-weight: 500;
+}
+
+.location {
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: var(--space-md);
+}
+
+/* Cosmic orbs — soft radial gradients, blurred, decorative only */
+.cosmic-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.55;
+  z-index: 1;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.cosmic-orb--large {
+  width: 320px;
+  height: 320px;
+  top: -60px;
+  right: -80px;
+  background: radial-gradient(circle at 30% 30%,
+              var(--color-accent), var(--color-cosmic));
+}
+
+.cosmic-orb--small {
+  width: 160px;
+  height: 160px;
+  bottom: -40px;
+  left: -50px;
+  background: radial-gradient(circle at 40% 40%,
+              var(--color-cosmic), var(--color-accent));
+  animation-delay: -6s;
+}
+
+@keyframes drift {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(24px) scale(1.06); }
+}
+
+
+/* =================================================================
+   7. ABOUT
+   ================================================================= */
+.about p {
+  max-width: 65ch;
+  margin-bottom: var(--space-sm);
+}
+
+.about-personal {
+  border-left: 3px solid var(--color-accent);
+  padding-left: var(--space-sm);
+  color: var(--color-text);
+  font-style: italic;
+}
+
+
+/* =================================================================
+   8. WORK GRID
+   auto-fit + minmax = responsive with zero media queries and zero
+   hard-coded card widths. Cards reflow 3 -> 2 -> 1 automatically.
+   ================================================================= */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-md);
+}
+
+.project-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(26, 27, 58, 0.1);
+}
+
+.project-image {
+  border-radius: var(--radius-sm);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: var(--space-sm);
+  /* Gradient placeholder panel with centered icon. When a real
+     <img> is dropped in, these decorative rules are simply ignored. */
+  background: linear-gradient(135deg, var(--color-cosmic), var(--color-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-image svg {
+  width: 38%;
+  max-width: 96px;
+  height: auto;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.project-title {
+  font-size: 1.3rem;
+  margin-bottom: var(--space-xs);
+}
+
+.project-summary {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.project-meta {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.project-role {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* Tag pills */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.project-tags li {
+  font-size: 0.8rem;
+  background: #fbe7ef;            /* faint pink tint */
+  color: var(--color-accent-dark);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+}
+
+/* Push the link to the bottom so all cards align regardless of text */
+.project-link {
+  margin-top: auto;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+
+/* =================================================================
+   9. SKILLS
+   ================================================================= */
+.skills-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.skill-group h3 {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-xs);
+  color: var(--color-cosmic);
+}
+
+.skill-group li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+
+/* =================================================================
+   10. PLAYGROUND (Palette Lab + Focus Timer)
+   ================================================================= */
+.playground-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-md);
+}
+
+.widget {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+.widget h3 {
+  font-size: 1.4rem;
+  margin-bottom: var(--space-xs);
+}
+
+.widget-description {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.widget-controls {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-top: var(--space-sm);
+}
+
+/* --- Palette Lab --- */
+.palette-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.palette-swatch {
+  aspect-ratio: 1 / 1.4;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.4rem;
+  font-size: 0.7rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.palette-contrast {
+  min-height: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.palette-contrast strong { color: var(--color-text); }
+
+/* --- Focus Timer --- */
+.timer-display {
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.timer-display time {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 4.5rem);
+  font-weight: 600;
+  color: var(--color-cosmic);
+  font-variant-numeric: tabular-nums;  /* digits don't jitter */
+}
+
+.timer-duration {
+  border: none;
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.timer-duration label {
+  cursor: pointer;
+}
+
+/* Hide the native radio, style the label text as a selectable pill */
+.timer-duration input {
+  position: absolute;
+  opacity: 0;
+}
+
+.timer-duration span {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.timer-duration input:checked + span {
+  background: var(--color-cosmic);
+  color: #fff;
+  border-color: var(--color-cosmic);
+}
+
+.timer-duration input:focus-visible + span {
+  outline: 3px solid var(--color-cosmic);
+  outline-offset: 2px;
+}
+
+
+/* =================================================================
+   11. EDUCATION & SERVICE
+   ================================================================= */
+.credentials-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+
+.credential {
+  border-left: 3px solid var(--color-cosmic);
+  padding-left: var(--space-sm);
+}
+
+.credential h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.2rem;
+}
+
+.credential p {
+  color: var(--color-text-muted);
+}
+
+.subsection-heading {
+  font-size: 1.3rem;
+  margin: var(--space-md) 0 var(--space-xs);
+  color: var(--color-cosmic);
+}
+
+.education > p {
+  max-width: 65ch;
+  color: var(--color-text-muted);
+}
+
+
+/* =================================================================
+   12. CONTACT
+   ================================================================= */
+.contact-list {
+  font-style: normal;          /* <address> defaults to italic */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.contact-link:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  color: var(--color-text);
+}
+
+.contact-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.contact-value {
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.resume-download a {
+  font-weight: 500;
+}
+
+
+/* =================================================================
+   13. FOOTER
+   ================================================================= */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  padding: var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p { margin-bottom: 0.3rem; }
+
+
+/* =================================================================
+   14. RESPONSIVE BREAKPOINTS
+   Most layout is fluid via grid auto-fit + clamp(); these handle
+   the few things that need explicit attention on small screens.
+   ================================================================= */
+@media (max-width: 600px) {
+  main > section {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .hero {
+    padding: var(--space-lg) var(--space-sm) var(--space-md);
+  }
+
+  /* Full-width stacked buttons are easier to tap on phones */
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .palette-swatches {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+}
+
+
+/* =================================================================
+   15. REDUCED-MOTION PREFERENCES
+   Respect users who've asked the OS to minimize animation — the
+   cosmic orbs hold still, scroll stops auto-smoothing.
+   ================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
